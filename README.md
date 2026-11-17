@@ -102,6 +102,19 @@ If you are outside Camunda and want the machinery without the branding, replace
 
 ---
 
+## Before you publish
+
+```bash
+python scripts/check-metadata.py
+claude plugin validate .
+```
+
+Run both. They catch different things: `claude plugin validate` checks the plugin
+manifests but **not** the `SKILL.md` description length, so a skill can validate
+cleanly and still be rejected on upload with *"field 'description' in SKILL.md must be
+at most 1024 characters"*. The script catches that, and the unquoted-colon trap that
+makes YAML frontmatter fail to parse silently.
+
 ## Contributing
 
 Improvements are welcome, particularly new layouts and new diagram interactions. The
