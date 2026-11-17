@@ -1,0 +1,46 @@
+MIT License
+
+Copyright (c) 2026 Niall Deehan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+THIRD-PARTY AND TRADEMARK NOTICES
+
+The MIT licence above covers the source code in this repository: the skill
+instructions, the Vue components, the stylesheets, the scripts and the example
+BPMN models. It does not, and cannot, cover the following, which are included
+under their own terms.
+
+Fonts (SIL Open Font License 1.1)
+  skills/camunda-interactive-presentations/assets/template/styles/fonts/
+  Poppins           (c) The Poppins Project Authors  -> Poppins-OFL.txt
+  Libertinus Serif  (c) The Libertinus Project Authors -> LibertinusSerif-OFL.txt
+  The OFL permits redistribution provided the licence travels with the font
+  files, which is why those .txt files sit beside the .ttf files.
+
+Camunda brand assets (all rights reserved by Camunda Services GmbH)
+  The Camunda name and logo, the Camunda line-icon set, the brand colour tokens
+  and the brand artwork bundled in the starter template are the property of
+  Camunda Services GmbH. They are included here so that Camunda employees and
+  partners can produce correctly branded material. They are NOT licensed for
+  general reuse, and nothing in the MIT licence above grants any trademark
+  right. If you are not producing Camunda material, replace the contents of
+  the template's brand/, public/brand/ and public/icons/ directories and the
+  colour tokens in styles/tokens.css with your own.

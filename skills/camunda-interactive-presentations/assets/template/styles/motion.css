@@ -1,0 +1,116 @@
+/*
+ * Motion defaults.
+ *
+ * The point of building a deck in a browser is that things can move in ways a slide
+ * tool cannot do. Most of that is per-slide work, but the defaults below are what
+ * every deck gets for free, and they are the difference between "content appeared"
+ * and "content arrived".
+ *
+ * Slidev's own click reveal is `transition: all 0.1s ease` with opacity 0 — which
+ * lands content abruptly, with no sense of direction. These rules replace it with a
+ * short rise, on the brand's easing curve.
+ */
+
+:root {
+  /* One curve for everything that enters, so the whole deck moves the same way.
+     Decelerating: fast at the start, settling at the end. */
+  --ease-enter: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-enter: 460ms;
+  --dur-move: 520ms;
+}
+
+/* ---- click reveals ------------------------------------------------------- */
+
+.slidev-layout .slidev-vclick-target {
+  transition:
+    opacity var(--dur-enter) var(--ease-enter),
+    transform var(--dur-enter) var(--ease-enter);
+}
+
+/* Default hidden state: slightly below and transparent, so a reveal reads as the
+   line arriving rather than a light being switched on. Slidev's own `v-click.up`
+   and friends still override this when a slide asks for a specific direction. */
+.slidev-layout .slidev-vclick-hidden {
+  opacity: 0 !important;
+  transform: translateY(12px);
+}
+
+/* ---- slide entrance ------------------------------------------------------ */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The title and its subtitle arrive a beat apart, so the eye lands on the headline
+   first. Only on content layouts: cover, section and closing slides have their own
+   artwork and composition and should not twitch on entry. */
+.slidev-layout.default > h1,
+.slidev-layout.split h1 {
+  animation: rise-in var(--dur-enter) var(--ease-enter) both;
+}
+.slidev-layout.default > .subtitle,
+.slidev-layout.split .subtitle {
+  animation: rise-in var(--dur-enter) 90ms var(--ease-enter) both;
+}
+
+/* ---- staggered groups ---------------------------------------------------- */
+
+/*
+ * Put `class="stagger"` on a container and its children arrive in reading order
+ * instead of all at once. Use it for a card row that is not click-revealed: a
+ * 60ms gap is enough to read as deliberate and short enough not to hold the room up.
+ */
+.stagger > * { animation: rise-in var(--dur-enter) var(--ease-enter) both; }
+.stagger > :nth-child(1) { animation-delay: 60ms; }
+.stagger > :nth-child(2) { animation-delay: 120ms; }
+.stagger > :nth-child(3) { animation-delay: 180ms; }
+.stagger > :nth-child(4) { animation-delay: 240ms; }
+.stagger > :nth-child(5) { animation-delay: 300ms; }
+.stagger > :nth-child(6) { animation-delay: 360ms; }
+
+/* ---- cross-slide morphing ------------------------------------------------ */
+
+/*
+ * With `transition: view-transition` on the slide you move FROM, any two elements on
+ * consecutive slides that share a `view-transition-name` are animated from one
+ * position and size to the other by the browser. Set it per slide rather than for
+ * the whole deck: see references/interactivity.md for why. Nothing is duplicated and nothing
+ * is faked: the same idea physically moves to its new place.
+ *
+ * Give the pair a name with an inline style on both slides:
+ *   <div style="view-transition-name: headline-stat">
+ *
+ * A name must be unique on screen at any one time, so use one name per pairing.
+ */
+/* The page cross-fade is kept short, because while it runs both slides' text is on
+   screen at once and doubled text is unreadable. The morphing element gets the long
+   duration instead: that is the thing worth watching. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: ease;
+}
+::view-transition-group(*) {
+  animation-duration: var(--dur-move);
+  animation-timing-function: var(--ease-move);
+}
+
+/* ---- accessibility ------------------------------------------------------- */
+
+/*
+ * Some people get motion sick from exactly the things above, and a conference is a
+ * bad place to find that out. Honour the system setting: the deck still reveals and
+ * still advances, it just stops moving while it does.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .slidev-layout *,
+  .slidev-layout *::before,
+  .slidev-layout *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+  .slidev-layout .slidev-vclick-hidden { transform: none; }
+}

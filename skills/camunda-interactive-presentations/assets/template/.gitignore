@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-png
+*.local
+.slidev
+*.pdf
+
+# Anything private to one run of this deck: customer material, internal screenshots,
+# notes you don't want on a public site. Keep it here and it stays on your machine.
+private/

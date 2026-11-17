@@ -1,0 +1,23 @@
+{
+  "name": "camunda-interactive-presentations",
+  "description": "Build, extend and publish interactive Camunda-branded presentations: Slidev and Vue decks in brand v4 light styling where content animates as the presenter clicks and BPMN models are rendered live by bpmn-js, so a process lights up element by element instead of sitting there as a flat screenshot. Ships a runnable starter template with brand tokens, self-hosted fonts, layouts, line icons and the animation and diagram components already wired together.",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "1.0.0",
+  "author": {
+    "name": "Niall Deehan",
+    "email": "niall.deehan@camunda.com"
+  },
+  "homepage": "https://github.com/NPDeehan/camunda-interactive-presentations",
+  "repository": "https://github.com/NPDeehan/camunda-interactive-presentations",
+  "license": "MIT",
+  "keywords": [
+    "camunda",
+    "presentation",
+    "slidev",
+    "bpmn",
+    "bpmn-js",
+    "slides",
+    "deck",
+    "animation"
+  ]
+}

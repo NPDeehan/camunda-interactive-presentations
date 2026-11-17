@@ -1,0 +1,10 @@
+# Keep one line ending in the repo regardless of who commits from where.
+* text=auto eol=lf
+
+# Binaries git must never touch
+*.png   binary
+*.jpg   binary
+*.ttf   binary
+*.woff  binary
+*.woff2 binary
+*.pdf   binary

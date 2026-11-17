@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-png/
+.slidev/
+*.local
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Never let a working deck or private material land in the skill repo
+private/
+sourceMaterial/
